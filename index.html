@@ -17,7 +17,7 @@
 
         /* Шапка сайта */
         header {
-            background-color: #d94a6a; /* Приятный кондитерский розовый */
+            background-color: #d94a6a;
             color: white;
             text-align: center;
             padding: 40px 20px;
@@ -69,6 +69,7 @@
             overflow: hidden;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer; /* Курсор-указатель при наведении */
         }
 
         .gallery-item:hover {
@@ -81,6 +82,58 @@
             height: 250px;
             object-fit: cover;
             display: block;
+            pointer-events: none; /* Чтобы клик срабатывал на весь блок, а не только на img */
+        }
+
+        /* Модальное окно (Лайтбокс) */
+        .modal {
+            display: none; /* Скрыто по умолчанию */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85); /* Полупрозрачный темный фон */
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            animation: zoomIn 0.3s ease;
+        }
+
+        /* Анимация увеличения картинки */
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Кнопка закрытия (крестик) */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: #d94a6a;
         }
 
         /* Контакты */
@@ -128,11 +181,12 @@
             font-size: 0.9em;
         }
 
-        /* Адаптивность для мобильных */
+        /* Адаптивность */
         @media (max-width: 600px) {
             header h1 { font-size: 1.8em; }
             .gallery { grid-template-columns: 1fr; }
             .contacts { padding: 20px; }
+            .close-btn { top: 10px; right: 20px; font-size: 35px; }
         }
     </style>
 </head>
@@ -154,18 +208,18 @@
 
         <!-- Галерея работ -->
         <div class="gallery">
-            <div class="gallery-item"><img src="photo1.jpg" alt="Торт с ягодами"></div>
-            <div class="gallery-item"><img src="photo2.jpg" alt="Торт цифра 50"></div>
-            <div class="gallery-item"><img src="photo3.jpg" alt="Шоколадный торт с Oreo"></div>
-            <div class="gallery-item"><img src="photo4.jpg" alt="Торт с комиксом"></div>
-            <div class="gallery-item"><img src="photo5.jpg" alt="Торт сумка Gucci"></div>
-            <div class="gallery-item"><img src="photo6.jpg" alt="Торт меренга с клубникой"></div>
-            <div class="gallery-item"><img src="photo7.jpg" alt="Детский торт с машинками"></div>
-            <div class="gallery-item"><img src="photo8.jpg" alt="Торт с хоккеистом"></div>
-            <div class="gallery-item"><img src="photo9.jpg" alt="Торт зайчик"></div>
-            <div class="gallery-item"><img src="photo10.jpg" alt="Торт с куклой LOL"></div>
-            <div class="gallery-item"><img src="photo11.jpg" alt="Торт с трассой и машинкой"></div>
-            <div class="gallery-item"><img src="photo12.jpg" alt="Торт единорог"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo1.jpg" alt="Торт с ягодами"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo2.jpg" alt="Торт цифра 50"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo3.jpg" alt="Шоколадный торт с Oreo"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo4.jpg" alt="Торт с комиксом"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo5.jpg" alt="Торт сумка Gucci"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo6.jpg" alt="Торт меренга с клубникой"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo7.jpg" alt="Детский торт с машинками"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo8.jpg" alt="Торт с хоккеистом"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo9.jpg" alt="Торт зайчик"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo10.jpg" alt="Торт с куклой LOL"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo11.jpg" alt="Торт с трассой и машинкой"></div>
+            <div class="gallery-item" onclick="openModal(this)"><img src="photo12.jpg" alt="Торт единорог"></div>
         </div>
 
         <!-- Контакты -->
@@ -182,6 +236,59 @@
     <footer>
         &copy; 2024 Кулинарное искусство. Все права защищены.
     </footer>
+
+    <!-- Модальное окно -->
+    <div id="imageModal" class="modal" onclick="closeModal(event)">
+        <span class="close-btn" onclick="closeModal(event)">&times;</span>
+        <img class="modal-content" id="modalImg" alt="Увеличенное изображение">
+    </div>
+
+    <script>
+        // Функция открытия модального окна
+        function openModal(element) {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImg");
+            const imgSrc = element.querySelector('img').src;
+            
+            modal.style.display = "flex"; // Показываем контейнер
+            // Небольшая задержка, чтобы сработала CSS-анимация прозрачности
+            setTimeout(() => {
+                modal.classList.add("show");
+            }, 10);
+            
+            modalImg.src = imgSrc; // Подставляем картинку
+            document.body.style.overflow = "hidden"; // Блокируем прокрутку сайта
+        }
+
+        // Функция закрытия модального окна
+        function closeModal(event) {
+            // Закрываем только если кликнули по фону или крестику, а не по самой картинке
+            if (event.target.id === "imageModal" || event.target.className === "close-btn") {
+                const modal = document.getElementById("imageModal");
+                modal.classList.remove("show");
+                
+                // Ждем окончания анимации и скрываем
+                setTimeout(() => {
+                    modal.style.display = "none";
+                    document.body.style.overflow = "auto"; // Возвращаем прокрутку
+                }, 300);
+            }
+        }
+
+        // Закрытие по нажатию клавиши Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                const modal = document.getElementById("imageModal");
+                if (modal.classList.contains("show")) {
+                    modal.classList.remove("show");
+                    setTimeout(() => {
+                        modal.style.display = "none";
+                        document.body.style.overflow = "auto";
+                    }, 300);
+                }
+            }
+        });
+    </script>
 
 </body>
 </html>
