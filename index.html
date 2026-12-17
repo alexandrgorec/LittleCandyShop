@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Креативный менеджер в кулинарном искусстве</title>
+    <title>Светлана Павлова — Креативный менеджер в кулинарном искусстве</title>
     <style>
         /* Общие стили */
         body {
@@ -15,7 +15,6 @@
             line-height: 1.6;
         }
 
-        /* Шапка сайта */
         header {
             background-color: #d94a6a;
             color: white;
@@ -36,7 +35,6 @@
             opacity: 0.9;
         }
 
-        /* Основной контент */
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -70,6 +68,9 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .gallery-item:hover {
@@ -80,7 +81,8 @@
         .gallery-item img {
             width: 100%;
             height: 250px;
-            object-fit: cover;
+            object-fit: contain;      /* Фото помещается целиком без обрезки */
+            background-color: #f5f0eb; /* Мягкий фон для пустых полей */
             display: block;
             pointer-events: none;
         }
@@ -112,6 +114,7 @@
             border-radius: 8px;
             box-shadow: 0 0 20px rgba(255,255,255,0.2);
             animation: zoomIn 0.3s ease;
+            object-fit: contain;
         }
 
         @keyframes zoomIn {
@@ -173,10 +176,58 @@
         /* Подвал */
         footer {
             text-align: center;
-            padding: 20px;
+            padding: 30px 20px;
             background-color: #333;
             color: #aaa;
             font-size: 0.9em;
+        }
+
+        /* Кнопка печати в футере */
+        .print-btn {
+            background-color: #d94a6a;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.05em;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+            transition: background-color 0.3s, transform 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .print-btn:hover {
+            background-color: #b83a56;
+            transform: translateY(-2px);
+        }
+
+        /* Всплывающая подсказка про колонтитулы */
+        .print-toast {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 10px;
+            font-size: 0.95em;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            z-index: 2000;
+            max-width: 90%;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .print-toast.show {
+            display: block;
+            animation: toastIn 0.25s ease;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
         }
 
         /* Адаптивность */
@@ -185,6 +236,121 @@
             .gallery { grid-template-columns: 1fr; }
             .contacts { padding: 20px; }
             .close-btn { top: 10px; right: 20px; font-size: 35px; }
+        }
+
+        /* ============================================
+           СТИЛИ ДЛЯ ПЕЧАТИ (книжная версия на один лист А4)
+           ============================================ */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background-color: #fff !important;
+                color: #000;
+                font-size: 11pt;
+                line-height: 1.45;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* Скрываем шапку, футер, модалку и всплывашку */
+            header,
+            footer,
+            .modal,
+            .print-toast {
+                display: none !important;
+            }
+
+            /* Внутренние поля страницы */
+            .container {
+                max-width: 100%;
+                padding: 12mm 14mm !important;
+                margin: 0;
+                box-sizing: border-box;
+            }
+
+            /* Текст по центру и компактно */
+            .intro-text {
+                margin: 0 auto 8mm auto;
+                font-size: 11pt;
+                color: #000;
+                text-align: center !important;
+            }
+            .intro-text p {
+                margin: 0 0 2mm 0;
+                text-align: center !important;
+            }
+            .intro-text p:last-child {
+                margin-bottom: 0;
+            }
+            .intro-text strong {
+                font-weight: 700;
+            }
+
+            /* Коллаж 2×2 только для первых 4 фото */
+            .gallery {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 5mm;
+                margin: 0 0 8mm 0;
+            }
+
+            /* Скрываем все фото кроме первых 4 */
+            .gallery-item:nth-child(n+5) {
+                display: none !important;
+            }
+
+            .gallery-item {
+                border-radius: 4mm;
+                box-shadow: none;
+                border: 1px solid #ccc;
+                overflow: hidden;
+                cursor: default;
+                transform: none !important;
+                background: #fff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .gallery-item img {
+                height: 80mm;
+                width: 100%;
+                object-fit: contain;      /* В печати фото тоже целиком */
+                background-color: #fff;
+            }
+
+            /* Контакты компактно в одну строку */
+            .contacts {
+                padding: 4mm 6mm;
+                border-radius: 4mm;
+                box-shadow: none;
+                border-top: 2px solid #d94a6a;
+                background: #fff !important;
+            }
+
+            .contacts h2 {
+                font-size: 16pt;
+                margin: 0 0 2mm 0;
+                color: #d94a6a !important;
+                text-align: center !important;
+            }
+
+            .contact-list {
+                flex-direction: row !important;
+                justify-content: center;
+                gap: 10mm;
+                font-size: 11pt;
+            }
+            .contact-list li a {
+                color: #000 !important;
+                text-decoration: none;
+            }
         }
     </style>
 </head>
@@ -196,7 +362,7 @@
     </header>
 
     <div class="container">
-        
+
         <div class="intro-text">
             <p>Нужен креативный менеджер в сфере кулинарного искусства?</p>
             <p>Хотите создать свой уникальный ассортимент тортов и десертов?</p>
@@ -231,9 +397,17 @@
 
     </div>
 
+    <!-- Подвал с кнопкой печати -->
     <footer>
-        &copy; 2024 Кулинарное искусство. Все права защищены.
+        <button class="print-btn" onclick="printVersion()">🖨️ Версия для печати</button>
+        <div>&copy; 2024 Кулинарное искусство. Все права защищены.</div>
     </footer>
+
+    <!-- Всплывающая подсказка -->
+    <div id="printToast" class="print-toast">
+        💡 В настройках печати снимите галочку <b>«Колонтитулы»</b> (Headers and footers),<br>
+        чтобы имя файла и номера страниц не печатались.
+    </div>
 
     <!-- Модальное окно -->
     <div id="imageModal" class="modal" onclick="closeModal(event)">
@@ -246,12 +420,12 @@
             const modal = document.getElementById("imageModal");
             const modalImg = document.getElementById("modalImg");
             const imgSrc = element.querySelector('img').src;
-            
+
             modal.style.display = "flex";
             setTimeout(() => {
                 modal.classList.add("show");
             }, 10);
-            
+
             modalImg.src = imgSrc;
             document.body.style.overflow = "hidden";
         }
@@ -260,7 +434,7 @@
             if (event.target.id === "imageModal" || event.target.className === "close-btn") {
                 const modal = document.getElementById("imageModal");
                 modal.classList.remove("show");
-                
+
                 setTimeout(() => {
                     modal.style.display = "none";
                     document.body.style.overflow = "auto";
@@ -280,6 +454,17 @@
                 }
             }
         });
+
+        // Показ подсказки и запуск печати
+        function printVersion() {
+            const toast = document.getElementById("printToast");
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+                window.print();
+            }, 1200);
+        }
     </script>
 
 </body>
